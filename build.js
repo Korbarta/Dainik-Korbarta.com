@@ -104,7 +104,16 @@ function slugify(title, index){
     .trim()
     .replace(/["""'',.!?()\[\]:;]/g, '')
     .replace(/\s+/g, '-');
-  return `${base}-${index}`;
+  // [নতুন] ফোল্ডারের নাম সর্বোচ্চ ২৫৫ byte হতে পারে (বাংলা অক্ষর ৩ byte),
+  // তাই লম্বা শিরোনাম হলে নাম ছোট করা হবে — আগের ছোট লিংকগুলো বদলাবে না
+  const suffix = `-${index}`;
+  const MAX_BYTES = 200;
+  let short = base;
+  while (Buffer.byteLength(short + suffix, 'utf8') > MAX_BYTES) {
+    short = Array.from(short).slice(0, -1).join('');
+  }
+  short = short.replace(/-+$/, '');
+  return `${short}${suffix}`;
 }
 function catSlugify(cat){
   return String(cat).trim().replace(/\s+/g, '-');
