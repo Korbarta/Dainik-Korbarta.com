@@ -29,7 +29,8 @@ const DATE_COLOR = '#43A047';
 
 // [নতুন] twistcircle ব্যানার — ছবি GitHub রিপোর মূল জায়গায় 'twistcircle-banner.png' নামে থাকবে
 // [পরিবর্তিত] অ্যাপ এখন Google Play-তে চালু — ক্লিক করলে সরাসরি Play Store-এ twistcircle-এর পাতায় যাবে
-const TWISTCIRCLE_BANNER_IMG = '/twistcircle-banner.png';
+// [নতুন] ?v=2 যোগ করা হয়েছে, যাতে পাঠকদের ব্রাউজার পুরনো ছবি না দেখিয়ে নতুন ছবিটা আনে
+const TWISTCIRCLE_BANNER_IMG = '/twistcircle-banner.png?v=2';
 const TWISTCIRCLE_LINK = 'https://play.google.com/store/apps/details?id=com.twistcircle.app';
 
 function toBnNumber(n){
