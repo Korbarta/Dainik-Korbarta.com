@@ -28,9 +28,9 @@ const NAV_EXTRA_CATEGORIES = NAV_ORDER;
 const DATE_COLOR = '#43A047';
 
 // [নতুন] twistcircle ব্যানার — ছবি GitHub রিপোর মূল জায়গায় 'twistcircle-banner.png' নামে থাকবে
-// ক্লিক করলে আপাতত দৈনিক করবার্তার ফেসবুক পেজে যাবে; অ্যাপ Play Store-এ এলে শুধু এই লিংকটা বদলালেই হবে
+// [পরিবর্তিত] অ্যাপ এখন Google Play-তে চালু — ক্লিক করলে সরাসরি Play Store-এ twistcircle-এর পাতায় যাবে
 const TWISTCIRCLE_BANNER_IMG = '/twistcircle-banner.png';
-const TWISTCIRCLE_LINK = 'https://www.facebook.com/share/1JY87mNj5v/';
+const TWISTCIRCLE_LINK = 'https://play.google.com/store/apps/details?id=com.twistcircle.app';
 
 function toBnNumber(n){
   return String(n).split('').map(ch => /[0-9]/.test(ch) ? BN_DIGITS[ch] : ch).join('');
@@ -644,8 +644,8 @@ function relatedNews(current, max){
 
 // [নতুন] twistcircle ব্যানার (হোমপেজে বাম পাশে, খবরের পাতায় নিচে)
 function twistcircleBanner(place){
-  return `<a href="${TWISTCIRCLE_LINK}" target="_blank" rel="noopener" class="tc-banner tc-banner-${place}" aria-label="twistcircle — শীঘ্রই আসছে">
-    <img src="${TWISTCIRCLE_BANNER_IMG}" alt="twistcircle — বট-মুক্ত সামাজিক যোগাযোগের মাধ্যম, শীঘ্রই আসছে" width="1200" height="1200" loading="lazy">
+  return `<a href="${TWISTCIRCLE_LINK}" target="_blank" rel="noopener" class="tc-banner tc-banner-${place}" aria-label="twistcircle — Google Play থেকে ডাউনলোড করুন">
+    <img src="${TWISTCIRCLE_BANNER_IMG}" alt="twistcircle — বট-মুক্ত সামাজিক যোগাযোগের মাধ্যম, এখন Google Play-তে পাওয়া যাচ্ছে" width="720" height="720" loading="lazy">
   </a>`;
 }
 
